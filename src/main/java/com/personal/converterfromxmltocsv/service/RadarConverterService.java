@@ -8,8 +8,13 @@ import java.util.List;
 
 public class RadarConverterService {
 
-    private final RadarXmlRepository repository = new RadarXmlRepository();
-    private final CsvRadarWriter writer = new CsvRadarWriter();
+    private final RadarXmlRepository repository;
+    private final CsvRadarWriter writer;
+
+    public RadarConverterService(RadarXmlRepository repository, CsvRadarWriter writer) {
+        this.repository = repository;
+        this.writer = writer;
+    }
 
     public void convert(String inputXml, String outputCsv) {
         List<Coordinate> coords = repository.loadCoordinates(inputXml);
