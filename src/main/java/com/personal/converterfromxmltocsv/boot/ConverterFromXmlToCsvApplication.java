@@ -10,7 +10,6 @@ public class ConverterFromXmlToCsvApplication {
         String input = "content.xml";
         String output = "radars.csv";
 
-        System.out.println("🚀 Starting radar conversion...");
         RadarConverterService service = new RadarConverterService();
         service.convert(input, output);
     }

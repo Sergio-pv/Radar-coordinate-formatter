@@ -14,7 +14,6 @@ public class RadarConverterService {
     public void convert(String inputXml, String outputCsv) {
         List<Coordinate> coords = repository.loadCoordinates(inputXml);
         if (coords.isEmpty()) {
-            System.out.println("⚠️ No coordinates found.");
             return;
         }
         writer.writeCoordinates(outputCsv, coords);

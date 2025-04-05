@@ -9,8 +9,12 @@ import javax.xml.parsers.DocumentBuilderFactory;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.logging.Logger;
 
 public class RadarXmlRepository {
+
+    private static final Logger LOGGER = Logger.getLogger(RadarXmlRepository.class.getName());
+
     public List<Coordinate> loadCoordinates(String xmlFileName) {
         List<Coordinate> list = new ArrayList<>();
         try {
@@ -31,7 +35,7 @@ public class RadarXmlRepository {
             }
 
         } catch (Exception e) {
-            System.err.println("❌ Error reading XML: " + e.getMessage());
+            LOGGER.severe("Error reading XML: " + e.getMessage());
         }
         return list;
     }
