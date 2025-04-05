@@ -9,7 +9,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 public class ConverterFromXmlToCsvApplication {
 
     public static void main(String[] args) {
-        String input = "content.xml";
+        String input = "https://infocar.dgt.es/datex2/dgt/PredefinedLocationsPublication/radares/content.xml";
         String output = "radars.csv";
 
         RadarXmlRepository repository = new RadarXmlRepository();

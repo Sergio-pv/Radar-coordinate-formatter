@@ -6,7 +6,9 @@ import org.w3c.dom.NodeList;
 
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
-import java.io.File;
+import java.io.FileInputStream;
+import java.io.InputStream;
+import java.net.URL;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.logging.Logger;
@@ -18,11 +20,17 @@ public class RadarXmlRepository {
     public List<Coordinate> loadCoordinates(String xmlFileName) {
         List<Coordinate> list = new ArrayList<>();
         try {
-            File input = new File(xmlFileName);
+            InputStream inputStream;
+            if (xmlFileName.startsWith("http://") || xmlFileName.startsWith("https://")) {
+                inputStream = new URL(xmlFileName).openStream();
+            } else {
+                inputStream = new FileInputStream(xmlFileName);
+            }
+
             DocumentBuilderFactory dbf = DocumentBuilderFactory.newInstance();
             dbf.setNamespaceAware(true);
             DocumentBuilder db = dbf.newDocumentBuilder();
-            Document doc = db.parse(input);
+            Document doc = db.parse(inputStream);
 
             NodeList latitudes = doc.getElementsByTagName("_0:latitude");
             NodeList longitudes = doc.getElementsByTagName("_0:longitude");
