@@ -9,14 +9,14 @@ import static org.mockito.Mockito.*;
 
 class ConverterFromXmlToCsvApplicationTest {
 
-    @Test
-    void main_shouldInvokeConvert() {
-        RadarXmlRepository repository = mock(RadarXmlRepository.class);
-        CsvRadarWriter writer = mock(CsvRadarWriter.class);
-        RadarConverterService service = spy(new RadarConverterService(repository, writer));
+	@Test
+	void main_shouldInvokeConvert() {
+		RadarXmlRepository repository = mock(RadarXmlRepository.class);
+		CsvRadarWriter writer = mock(CsvRadarWriter.class);
+		RadarConverterService service = spy(new RadarConverterService(repository, writer));
 
-        service.convert("content.xml", "radars.csv");
+		service.convert("content.xml", "radars.csv");
 
-        verify(service, times(1)).convert("content.xml", "radars.csv");
-    }
+		verify(service, times(1)).convert("content.xml", "radars.csv");
+	}
 }
